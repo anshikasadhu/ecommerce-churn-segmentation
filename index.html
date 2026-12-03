@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>E-Commerce Customer Churn &amp; RFM Segmentation Report</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <h1>E-Commerce Customer Churn &amp; RFM Segmentation Report</h1>
+  <p><strong>Tech Stack:</strong> SQL (CTEs &amp; Window Functions), R (K-Means &amp; Logistic Regression), HTML5 &amp; CSS3</p>
+
+  <h2>1. Executive Summary</h2>
+  <p>Aggregated over 540,000 raw e-commerce transactions in SQL to engineer behavioral profiles for <strong>4338 unique customers</strong>.</p>
+
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <h4>Total Customers</h4>
+      <p>4,338</p>
+    </div>
+    <div class="kpi-card">
+      <h4>Churn Rate (&gt;90 Days)</h4>
+      <p>33.4%</p>
+    </div>
+    <div class="kpi-card">
+      <h4>Avg Customer Spend</h4>
+      <p>&pound;2054.27</p>
+    </div>
+  </div>
+
+  <h2>2. K-Means Customer Segmentation</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Segment</th>
+        <th>Customers</th>
+        <th>Avg Recency</th>
+        <th>Avg Frequency</th>
+        <th>Avg Spend</th>
+        <th>Churn Rate</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Cluster 2</td><td>13</td><td>6.6 days</td><td>82.5</td><td>&pound;127338.31</td><td>0.0%</td></tr>
+<tr><td>Cluster 1</td><td>204</td><td>15.0 days</td><td>22.3</td><td>&pound;12709.09</td><td>2.0%</td></tr>
+<tr><td>Cluster 4</td><td>3060</td><td>43.4 days</td><td>3.7</td><td>&pound;1358.17</td><td>12.5%</td></tr>
+<tr><td>Cluster 3</td><td>1061</td><td>248.2 days</td><td>1.6</td><td>&pound;478.19</td><td>100.0%</td></tr>
+
+    </tbody>
+  </table>
+  <img src="segment_plot.png" alt="RFM Customer Segments" style="width:100%; border-radius:6px; margin-top:15px;">
+
+  <h2>3. Predictive Churn Classifier Results</h2>
+  <ul>
+    <li><strong>Model Architecture:</strong> Binomial Logistic Regression trained on 80/20 stratified split</li>
+    <li><strong>Test Set Accuracy:</strong> 89.7%</li>
+    <li><strong>ROC-AUC Score:</strong> 0.893</li>
+    <li><strong>Key Finding:</strong> Purchase frequency and cluster tier strongly predict whether an active buyer will lapse past the 90-day mark.</li>
+  </ul>
+
+  <h2>4. Business Recommendations</h2>
+  <ol>
+    <li><strong>Day-45 Automated Win-Back Campaign:</strong> Trigger targeted discount emails to single-order customers at Day 45 before they cross the 90-day churn threshold.</li>
+    <li><strong>VIP Retention Program:</strong> Offer free express shipping and early access to the top-spending segment to protect recurring high-margin revenue.</li>
+  </ol>
+</body>
+</html>
